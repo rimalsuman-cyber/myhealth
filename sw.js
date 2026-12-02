@@ -1,6 +1,6 @@
 const BASE = new URL('./', self.location.href).pathname;
 const PREFIX = 'health-shell-' + BASE + '-';
-const CACHE = PREFIX + 'v3';
+const CACHE = PREFIX + 'v4';
 const SHELL = ['', 'index.html', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.filter(path => path !== 'index.html').map(path => BASE + path))));
